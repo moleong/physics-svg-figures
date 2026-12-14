@@ -21,6 +21,7 @@ description: >
 | 滑輪、繩、斜面、連接體、受力圖 | [references/mechanics.md](references/mechanics.md) |
 | 電路、電表改裝、變阻器、電源與節點 | [references/circuits.md](references/circuits.md) |
 | 正弦、拋物線、座標軸、定量曲線與刻度 | [references/graphs.md](references/graphs.md) |
+| 尺寸標註線、長度／距離／高度界線與箭頭、斜面位移標註 | [references/dimensions.md](references/dimensions.md) |
 | 交付給 HTML／簡報／講義，或處理明暗主題 | [references/integration-contract.md](references/integration-contract.md) |
 
 ## 以四層判定，不混同硬傷與風格
@@ -59,9 +60,10 @@ description: >
 ## 標註與例外
 
 - 保持標籤靠近自己的指涉物；淨空合格但貼近其他物件，仍是語義錯誤。
-- 先檢查 text×線，再檢查 text×text；工具沒有發現不等於語義正確。
-- 物理量用斜體，單位及說明性下標用正體；作為變數的下標仍用斜體。SVG 內用 Unicode／`<tspan>`，不要依賴 MathJax 渲染 `<text>`。
-- marker 與所屬線段使用同一語義色；不得只靠顏色傳達關鍵差異，保留文字、形狀或線型冗余。
+- 先檢查 text×線，再檢查 text×text；工具沒有發現不等於語義正確。`svg_label_check.py` **不檢查線×線**：尺寸線端點、旋轉弧、角弧等筆畫交接處須另以幾何驗算及放大渲染複查。
+- 物理量用斜體，單位及說明性下標用正體；作為變數的下標仍用斜體。SVG 內用 Unicode／`<tspan>`，不要依賴 MathJax 渲染 `<text>`。變量與數字指定 `"Times New Roman", Times, serif`；含中文時用 `"Times New Roman", "Microsoft JhengHei", "PingFang TC", serif`，避免省略 `font-family` 而繼承頁面黑體。
+- 尺寸標註線遵循 [references/dimensions.md](references/dimensions.md)：兩箭頭方向相反、尖端貼合界線；雙端尺寸線禁用 `orient="auto-start-reverse"`（會令兩箭頭同向 `→———→`），外向雙箭頭用 `orient="auto"` 或參數化開口 V 形箭頭；剛體多段位移共用同一參考邊。
+- marker 與所屬線段使用同一語義色；不得只靠顏色傳達關鍵差異，保留文字、形狀或線型冗余；尺寸線不得直接複用受力／速度向量 marker。
 - 刻意接觸或重疊時，在相關元素加 `data-check="ignore"` **及** `data-check-reason="具體理由"`。不得為了零 flag 硬移標籤。
 - 豁免取決於語義必要性，不以「已嘗試四輪」作為依據；工具誤報須另以實際渲染覆核。
 
@@ -94,5 +96,5 @@ python3 assets/trim-viewbox.py apply bbox.txt 成品.html
 1. 物理／拓撲與指定幾何不變量以程式或獨立推導覆核。
 2. 原圖元素表逐項有下落，圖與題目、詳解及參考系自洽。
 3. 標註檢查通過；所有豁免均有具體理由，且完成 text×text 與語義快掃。
-4. 在實際明暗主題及目標尺寸渲染，放大接觸區 3–4 倍檢查浮空、沉入和遮罩。
-5. 與原圖並排核對；沒有原圖時，明確列出採用的教學預設。
+4. 在實際明暗主題及目標尺寸渲染，放大接觸區 3–4 倍檢查浮空、沉入、遮罩及線×線碰撞（含尺寸箭頭與界線貼合）。
+5. 與原圖並排核對；沒有原圖時，明確列出採用的教學預設。用戶對畫法有指定風格時，先出預覽圖確認再寫入正式教材。

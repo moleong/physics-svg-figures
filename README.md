@@ -8,6 +8,7 @@
 - `references/mechanics.md`：受力、參考系、滑輪、繩、斜面與接觸。
 - `references/circuits.md`：電路生成器、電源、元件、節點與變阻器。
 - `references/graphs.md`：定量／定性圖象、公式取樣、關鍵點與刻度。
+- `references/dimensions.md`：尺寸標註線（內置外向／短區間外置內指）、實心界線、開口 V 形箭頭、`auto-start-reverse` 雷區與線×線複查。
 - `references/integration-contract.md`：明暗主題、唯一 ID、回交格式及宿主驗收。
 - `assets/circuit.mjs`：靜態電路 SVG 生成器。
 - `assets/svg_label_check.py`：text×線、text×text、viewBox 與豁免理由檢查。
