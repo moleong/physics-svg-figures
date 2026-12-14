@@ -140,7 +140,7 @@ def path_segments(d):
             pts = [(cur[0] + vals[j], cur[1] + vals[j + 1]) if rel else (vals[j], vals[j + 1])
                    for j in range(0, 2 * n, 2)]
             p_end = pts[-1]
-            ctrl = [cur] + pts[:-1]
+            ctrl = [cur] + pts   # de Casteljau 須包含終點 p_end，否則 Q/C 會退化成起點到控制點的直線
             samples = []
             for k in range(1, 17):
                 u = k / 16
