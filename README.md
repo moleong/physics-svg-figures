@@ -1,6 +1,6 @@
 # physics-svg-figures
 
-物理／STEM 內聯 SVG 插圖技能：負責圖內的物理語義、電路拓撲、參數化幾何、符號、標註、語義色、唯一 ID 與 viewBox 驗收。HTML 頁面尺寸、外距、響應式及列印由 `teaching-ppt` 等宿主技能負責。
+物理／STEM 內聯 SVG 插圖技能：負責圖內的物理語義、電路拓撲、參數化幾何、符號、標註、語義色、唯一 ID 與 viewBox 驗收。HTML 頁面尺寸、外距、響應式及列印由 `teaching-handout` 等宿主技能負責。
 
 ## 內容
 
